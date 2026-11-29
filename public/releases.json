@@ -1,0 +1,29 @@
+{
+  "version": "0.57.3",
+  "platforms": {
+    "mac": {
+      "label": "macOS",
+      "arch": "Apple Silicon",
+      "url": "https://github.com/earheart-hq/earheart/releases/download/v0.57.3/Earheart-0.57.3-arm64.dmg",
+      "file": "Earheart-0.57.3-arm64.dmg"
+    },
+    "windows": {
+      "label": "Windows",
+      "arch": "x64",
+      "url": "https://github.com/earheart-hq/earheart/releases/download/v0.57.3/Earheart-Setup-0.57.3.exe",
+      "file": "Earheart-Setup-0.57.3.exe"
+    },
+    "linux": {
+      "label": "Linux",
+      "arch": "x64 \u00b7 AppImage",
+      "url": "https://github.com/earheart-hq/earheart/releases/download/v0.57.3/Earheart-0.57.3.AppImage",
+      "file": "Earheart-0.57.3.AppImage"
+    },
+    "deb": {
+      "label": "Debian / Ubuntu",
+      "arch": "x64 \u00b7 .deb",
+      "url": "https://github.com/earheart-hq/earheart/releases/download/v0.57.3/earheart_0.57.3_amd64.deb",
+      "file": "earheart_0.57.3_amd64.deb"
+    }
+  }
+}

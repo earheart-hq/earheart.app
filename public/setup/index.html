@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Download & set up Earheart</title>
+    <meta
+      name="description"
+      content="Direct Earheart downloads and installation instructions for macOS Apple Silicon, Windows x64 and Linux x64."
+    />
+    <meta name="theme-color" content="#090b0c" />
+    <link rel="icon" href="/assets/earheart.png" />
+    <link rel="stylesheet" href="/site.css" />
+    <link
+      rel="preload"
+      href="/assets/outfit-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script src="/site.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="wrap header">
+      <a class="brand" href="/"
+        ><img
+          src="/assets/earheart.png"
+          width="40"
+          height="40"
+          alt=""
+        />Earheart</a
+      >
+      <nav aria-label="Main navigation">
+        <a href="/#workflow">How it works</a><a href="/#features">Features</a
+        ><a href="https://github.com/earheart-hq/earheart">GitHub ↗</a>
+      </nav>
+      <a class="button compact" href="/setup/">Download</a>
+    </header>
+    <main id="main" class="wrap setup">
+      <h1>Make room<br />for your <span>voice.</span></h1>
+      <p class="lead">
+        Choose your computer. Download the app, set up your microphone, and get
+        your first prompt into an agent.
+      </p>
+      <p data-release-label>Release 0.57.3</p>
+      <nav class="os-picker" aria-label="Setup platform">
+        <a href="#mac" data-os="mac">macOS</a
+        ><a href="#windows" data-os="windows">Windows</a
+        ><a href="#linux" data-os="linux">Linux</a>
+      </nav>
+      <section id="mac" class="platform-guide">
+        <h2>macOS <span>Apple Silicon</span></h2>
+        <p>
+          For M-series Macs. Current releases support Apple Silicon. Intel users
+          can use the older
+          <a href="https://github.com/earheart-hq/earheart/releases/tag/v0.33.9"
+            >v0.33.9 release</a
+          >, which receives no further updates.
+        </p>
+        <a
+          class="button"
+          data-download="mac"
+          href="https://github.com/earheart-hq/earheart/releases/download/v0.57.3/Earheart-0.57.3-arm64.dmg"
+          >Download macOS .dmg ↓</a
+        >
+        <ol>
+          <li>
+            Open the downloaded .dmg and drag Earheart into Applications. The
+            release is signed and notarized by Apple.
+          </li>
+          <li>Open Earheart. Allow Microphone access when asked.</li>
+          <li>
+            Allow Accessibility and Automation for auto-paste in System Settings
+            → Privacy &amp; Security. If pasting fails, open Earheart Settings →
+            General → Fix auto-paste permission.
+          </li>
+        </ol>
+      </section>
+      <section id="windows" class="platform-guide">
+        <h2>Windows <span>x64</span></h2>
+        <p>
+          Use the x64 installer. Windows on ARM runs this build through Windows’
+          built-in emulation. A separate ARM build is currently unavailable.
+        </p>
+        <a
+          class="button"
+          data-download="windows"
+          href="https://github.com/earheart-hq/earheart/releases/download/v0.57.3/Earheart-Setup-0.57.3.exe"
+          >Download Windows installer ↓</a
+        >
+        <ol>
+          <li>
+            Open the downloaded Earheart-Setup .exe and follow the installer.
+          </li>
+          <li>
+            Launch Earheart and select your microphone in the setup wizard.
+          </li>
+          <li>
+            Auto-paste uses Windows SendKeys. Continue with the model downloads
+            below.
+          </li>
+        </ol>
+        <a
+          href="https://github.com/earheart-hq/earheart/releases/download/v0.57.3/Earheart-0.57.3.exe"
+          >Portable Windows .exe ↗</a
+        >
+      </section>
+      <section id="linux" class="platform-guide">
+        <h2>Linux <span>x64</span></h2>
+        <p>
+          Choose AppImage for your distribution, or .deb for Debian and Ubuntu.
+          Both builds target x64.
+        </p>
+        <div class="actions">
+          <a
+            class="button"
+            data-download="linux"
+            href="https://github.com/earheart-hq/earheart/releases/download/v0.57.3/Earheart-0.57.3.AppImage"
+            >Download AppImage ↓</a
+          ><a
+            class="button secondary"
+            data-download="deb"
+            href="https://github.com/earheart-hq/earheart/releases/download/v0.57.3/earheart_0.57.3_amd64.deb"
+            >Download .deb ↓</a
+          >
+        </div>
+        <ol>
+          <li>
+            For AppImage, mark the downloaded file executable in its file
+            properties and open it. For .deb, open it with your distribution’s
+            package installer.
+          </li>
+          <li>
+            Auto-paste requires <code>xdotool</code> on X11, or
+            <code>wtype</code> / <code>ydotool</code> on Wayland. Clipboard-only
+            output is available if auto-paste is unavailable.
+          </li>
+          <li>
+            On GNOME or KDE Wayland, create a system keyboard shortcut for
+            <code>earheart --toggle</code>. For an AppImage, use its full path
+            followed by <code>--toggle</code>. Earheart must already be running.
+          </li>
+        </ol>
+        <a href="https://github.com/earheart-hq/earheart#linux"
+          >Detailed Linux instructions ↗</a
+        >
+      </section>
+      <section class="first-run">
+        <div>
+          <h2>Set up once.<br /><span>Dictate locally.</span></h2>
+          <ol>
+            <li>
+              <b>Set your hotkey and microphone.</b> Test your input in the
+              wizard. The default shortcut is Ctrl+Shift+Space on Windows/Linux
+              and Cmd+Shift+Space on macOS.
+            </li>
+            <li>
+              <b>Download the speech model.</b> Parakeet needs approximately 2.5
+              GB. Keep an internet connection during the initial download.
+            </li>
+            <li>
+              <b>Download cleanup.</b> Granite uses approximately 2.1 GB more.
+              Choose Clean for spoken coding prompts. Cleanup can finish in the
+              background while raw dictation is available.
+            </li>
+            <li>
+              <b>Focus your agent’s input.</b> Start dictation with the hotkey,
+              speak, and press it again. Review the pasted text and submit when
+              ready.
+            </li>
+          </ol>
+          <p>
+            Allow roughly 4.6 GB for the default model downloads, plus the app.
+            After the models are ready, the built-in engines work offline.
+          </p>
+        </div>
+        <figure>
+          <img
+            src="/assets/wizard.png"
+            width="620"
+            height="680"
+            alt="Earheart first-run setup wizard"
+            loading="lazy"
+          />
+          <figcaption>The desktop setup wizard</figcaption>
+        </figure>
+      </section>
+      <section class="troubleshooting">
+        <h2>Ready for the first take.</h2>
+        <details>
+          <summary>My terminal submits pasted newlines</summary>
+          <p>
+            Enable Deliver as one line in Settings → General. This flattens all
+            line breaks, including those in code blocks. History retains the
+            original transcript.
+          </p>
+        </details>
+        <details>
+          <summary>My words didn’t land in the right place</summary>
+          <p>
+            Focus the destination text field before starting. Copy the
+            transcript from History or use Copy last transcription in the tray.
+            Check platform permissions and paste helpers above.
+          </p>
+        </details>
+        <details>
+          <summary>Cleanup is still downloading</summary>
+          <p>
+            Speech dictation works once Parakeet is ready. Raw transcripts are
+            delivered until the cleanup model finishes. Settings shows download
+            progress and errors.
+          </p>
+        </details>
+        <p>
+          <a href="https://github.com/earheart-hq/earheart/issues"
+            >Report a problem ↗</a
+          >
+          ·
+          <a href="https://github.com/earheart-hq/earheart#install"
+            >Full installation guide ↗</a
+          >
+          ·
+          <a href="https://github.com/earheart-hq/earheart/releases/latest"
+            >All release files ↗</a
+          >
+        </p>
+      </section>
+    </main>
+    <footer class="wrap footer">
+      <a class="brand" href="/"
+        ><img
+          src="/assets/earheart.png"
+          width="32"
+          height="32"
+          alt=""
+        />Earheart</a
+      ><span>Open source.</span
+      ><a href="https://github.com/earheart-hq/earheart">Source code ↗</a
+      ><a href="/setup/">Setup guide</a><a href="/privacy/">Privacy</a>
+    </footer>
+  </body>
+</html>
