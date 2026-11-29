@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy | Earheart</title>
+  <meta name="description" content="What Earheart keeps on your computer and when the desktop app or earheart.app connects to other services.">
+  <meta name="theme-color" content="#090b0c">
+  <link rel="canonical" href="https://earheart.app/privacy/">
+  <style>
+    :root {
+      color-scheme: dark;
+      background: #090b0c;
+      color: #f9fbfb;
+      font: 100%/1.65 system-ui, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .wrap {
+      width: min(100% - 2.5rem, 43rem);
+      margin-inline: auto;
+    }
+
+    header {
+      border-bottom: 1px solid #303b3e;
+    }
+
+    header .wrap {
+      padding-block: 1rem;
+    }
+
+    main {
+      padding-block: clamp(2rem, 7vw, 4rem) 4rem;
+    }
+
+    h1, h2 {
+      line-height: 1.15;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.75rem, 8vw, 4rem);
+      letter-spacing: -0.025em;
+    }
+
+    h2 {
+      margin: 2.5rem 0 0;
+      font-size: 1.375rem;
+      letter-spacing: -0.02em;
+    }
+
+    p, ul {
+      margin: 0.75rem 0 0;
+    }
+
+    ul {
+      padding-inline-start: 1.25rem;
+    }
+
+    li + li {
+      margin-top: 0.65rem;
+    }
+
+    a {
+      color: #65b9b2;
+      text-underline-offset: 0.18em;
+    }
+
+    a:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 3px;
+    }
+
+    .home {
+      color: inherit;
+      font-weight: 700;
+    }
+
+    .updated {
+      color: #9ca8ab;
+      font-size: 0.875rem;
+    }
+
+    .intro {
+      margin-top: 1.5rem;
+      font-size: 1.125rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap"><a class="home" href="/">Earheart home</a></div>
+  </header>
+  <main class="wrap">
+    <h1>Privacy</h1>
+    <p class="updated">Last updated <time datetime="2026-11-29">November 29, 2026</time></p>
+    <p class="intro">By default, Earheart transcribes your microphone audio and cleans up the resulting text on your computer. The desktop app requires no Earheart account and sends no usage telemetry.</p>
+
+    <h2>Model downloads and updates</h2>
+    <p>Earheart downloads speech and cleanup models from Hugging Face and checks GitHub Releases for app updates. Once the built-in models are downloaded, you can dictate offline. You can turn off automatic update checks in <strong>Settings → Advanced → Updates</strong>.</p>
+    <p>Those requests can reveal connection information such as your IP address and which files you request. Your audio and transcripts stay out of model downloads and update checks. See the <a href="https://huggingface.co/privacy">Hugging Face privacy policy</a> and the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>.</p>
+
+    <h2>What stays on your computer</h2>
+    <ul>
+      <li><strong>History.</strong> Earheart keeps up to 100 recent dictations by default, including the raw and final text. You can turn off future history or delete existing entries with <strong>Clear history</strong> in <strong>Settings → History</strong>.</li>
+      <li><strong>Recordings.</strong> <strong>Keep recordings</strong> is off by default. If you enable it, Earheart saves encrypted audio alongside History entries and applies the age and storage limits you set. Use <strong>Delete all recordings</strong> to remove saved audio, or <strong>Clear history</strong> to remove it along with the transcripts. For retries, Earheart can hold the most recent failed dictation in memory for up to ten minutes.</li>
+      <li><strong>Usage statistics.</strong> Earheart keeps local counts of dictations, words and speaking time. Use <strong>Settings → Usage</strong> to turn off counting or reset the statistics.</li>
+      <li><strong>Settings and keys.</strong> Preferences, vocabulary, snippets and diagnostic logs are stored locally. Earheart encrypts API keys using your operating system’s secure storage when available. If secure storage is unavailable, Settings warns you that keys are saved unencrypted.</li>
+    </ul>
+
+    <h2>When you choose another service or app</h2>
+    <ul>
+      <li><strong>Speech-to-text.</strong> If you switch speech-to-text to a custom endpoint, it receives your recorded audio, including audio from voice commands.</li>
+      <li><strong>Cleanup.</strong> If you switch cleanup to a custom endpoint, it receives your transcript and the cleanup prompt, which can include your dictionary terms.</li>
+      <li><strong>Voice commands.</strong> If you switch voice commands to a custom writing endpoint, it receives your transcribed instruction and any selected text. Earheart keeps the selection, instruction and result out of dictation History.</li>
+      <li><strong>Coding agents.</strong> If you turn on sending to coding agents and approve a brief, the Codex or Claude Code provider processes the brief and any replies you send. Earheart also keeps the task and its output locally. <strong>Clear history</strong> removes local task records.</li>
+      <li><strong>Local tool servers.</strong> When you choose <strong>Discover tools</strong>, Earheart starts the program you configured. It runs with your user permissions and handles data according to how you set it up.</li>
+      <li><strong>Paste and copy.</strong> Your destination app handles text Earheart pastes into it. Your clipboard or operating system may retain or sync text you copy.</li>
+    </ul>
+    <p>If you supply an API key for a speech-to-text, cleanup or writing service, Earheart sends it to that service for authentication. Services you select handle the data they receive under their own privacy policies.</p>
+
+    <h2>Visiting earheart.app</h2>
+    <p>Cloudflare Pages hosts this website. Cloudflare can process connection information such as your IP address and traffic data to serve and protect the site. See <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s privacy policy</a>.</p>
+
+    <h2>Contact</h2>
+    <p>For privacy questions, email the Earheart maintainer at <a href="mailto:hello@earheart.app">hello@earheart.app</a>. If you email us, we use your address and message to respond. Report security vulnerabilities through <a href="https://github.com/earheart-hq/earheart/security/advisories/new">GitHub’s private reporting form</a>.</p>
+  </main>
+</body>
+</html>
