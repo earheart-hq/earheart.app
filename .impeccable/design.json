@@ -1,0 +1,50 @@
+{
+  "name": "Earheart Web",
+  "direction": "Acoustic Instrument & Signal Rail",
+  "seedReference": "seed:f6efe2bbf84e66e3",
+  "tokens": {
+    "colors": {
+      "dark": {
+        "ink": "#090b0c",
+        "surface": "#121618",
+        "surfaceRaised": "#161b1d",
+        "surfaceActive": "#1f2629",
+        "field": "#0e1214",
+        "fg": "#f9fbfb",
+        "fgStatus": "#d4dbdc",
+        "fgDim": "#9ca8ab",
+        "primary": "#077a70",
+        "primaryHover": "#05635b",
+        "primaryText": "#f0fdfa",
+        "focus": "#65b9b2",
+        "coral": "#fb4d5c",
+        "delivered": "#34d399",
+        "private": "#16bbbc",
+        "external": "#ea9941"
+      },
+      "light": {
+        "ink": "#f7f9f9",
+        "surface": "#ffffff",
+        "surfaceRaised": "#f1f4f4",
+        "surfaceActive": "#e6ebeb",
+        "field": "#f9fbfb",
+        "fg": "#090b0c",
+        "fgStatus": "#2e3a3d",
+        "fgDim": "#526368",
+        "primary": "#00786f",
+        "primaryHover": "#00625b",
+        "primaryText": "#f0fdfa",
+        "focus": "#00786f",
+        "coral": "#d42a3c",
+        "delivered": "#047857",
+        "private": "#006869",
+        "external": "#994500"
+      }
+    },
+    "typography": {
+      "display": "Bricolage Grotesque",
+      "body": "Hanken Grotesk",
+      "mono": "JetBrains Mono"
+    }
+  }
+}

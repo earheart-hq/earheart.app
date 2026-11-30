@@ -1,21 +1,536 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Earheart: talk to your coding agents</title>
-  <meta name="description" content="Hotkey-driven voice dictation for Claude Code, Codex, Cursor or any app. Fully local.">
-  <style>
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center; font: 18px/1.5 system-ui, sans-serif; background: #0d0d10; color: #ececf1; }
-    main { max-width: 32rem; padding: 2rem; text-align: center; }
-    a { color: inherit; }
-  </style>
+  <title>Earheart — Talk to your coding agents, privately</title>
+  <meta name="description" content="Press a hotkey, speak your prompt, press again — it lands in Claude Code, Codex, Cursor, or any focused window. 100% local voice dictation with Parakeet and Granite on macOS, Windows, and Linux.">
+  <meta property="og:title" content="Earheart — Talk to your coding agents, privately">
+  <meta property="og:description" content="Hotkey-driven, fully local voice dictation for Claude Code, Codex, Cursor, and every text field. Nothing leaves your machine.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://earheart.app">
+  <meta property="og:image" content="https://earheart.app/assets/demo-poster.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main>
-    <h1>Earheart</h1>
-    <p>Talk to your coding agents. Fully local voice dictation.</p>
-    <p><a href="https://github.com/earheart-hq/earheart/releases/latest">Download the latest release</a></p>
-  </main>
+  <canvas class="signal-field-canvas" id="signal-field" aria-hidden="true"></canvas>
+  <div class="scroll-filament" aria-hidden="true"><div class="scroll-filament-fill"></div></div>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#workbench">
+        <img class="brand-icon" src="assets/icon.png" alt="Earheart waveform-heart icon" width="30" height="30">
+        <span>Earheart</span>
+      </a>
+
+      <nav class="topnav" aria-label="Primary">
+        <a href="#pipeline" data-nav="pipeline">How it works</a>
+        <a href="#surfaces" data-nav="surfaces">Demo</a>
+        <a href="#download" data-nav="download">Install</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch to light appearance" title="Toggle light or dark appearance">
+          <svg id="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <a class="icon-btn" href="https://github.com/earheart-hq/earheart" target="_blank" rel="noopener" aria-label="Earheart on GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"></path>
+          </svg>
+          <span class="btn-label-desktop">GitHub</span>
+        </a>
+
+        <a class="btn-nav-download" href="#download">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell">
+    <main id="main-content" class="content">
+      <!-- SECTION 1: HERO & LIVE SIGNAL WORKBENCH -->
+      <section id="workbench" class="band band--hero">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1 class="hero-title">Talk to your coding agents.</h1>
+            <p class="hero-thesis">
+              Press a hotkey, speak the full context, press again. Earheart transcribes and cleans up locally on your machine, then pastes straight into Claude Code, Codex, Cursor, or any focused field without stealing focus.
+            </p>
+
+            <div class="hero-actions">
+              <a id="hero-download-btn" class="btn-primary" href="https://github.com/earheart-hq/earheart/releases/latest">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span id="hero-download-label">Download Earheart</span>
+              </a>
+
+              <button type="button" id="try-hotkey-btn" class="btn-secondary">
+                <span>Replay demo</span>
+                <kbd class="kbd kbd--desktop" id="hotkey-hint">Ctrl+Shift+Space</kbd>
+              </button>
+            </div>
+
+            <p class="hero-meta">
+              On-device · No account · 25 languages · Apache-2.0 · v0.57.3
+            </p>
+          </div>
+
+          <!-- Interactive Earheart Signal Workbench -->
+          <div class="workbench" aria-label="Interactive Earheart dictation simulator">
+            <div id="wb-sr-status" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+            <div class="workbench-bar">
+              <span class="workbench-title">
+                <span>Claude Code</span>
+                <span class="workbench-title-dim">· api-gateway</span>
+              </span>
+              <span class="workbench-badge">
+                <span class="dot-private" aria-hidden="true"></span>
+                <span>Local simulation (sample)</span>
+              </span>
+            </div>
+
+            <div class="agent-viewport">
+              <div class="agent-context" id="agent-context">
+                <div class="agent-line"><span class="agent-sigil">$</span><span>claude --model sonnet</span></div>
+              </div>
+
+              <div class="agent-composer" id="agent-composer">
+                <p class="composer-text" id="composer-text">
+                  <span class="composer-placeholder">Earheart pastes here without stealing focus. You review and press Enter.</span><span class="composer-cursor" aria-hidden="true"></span>
+                </p>
+              </div>
+            </div>
+
+            <div class="paste-bridge" id="paste-bridge">
+              <svg class="paste-bridge-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="19" x2="12" y2="5"></line>
+                <polyline points="5 12 12 5 19 12"></polyline>
+              </svg>
+              <span id="paste-bridge-label">Earheart runs below without stealing focus from the terminal above</span>
+            </div>
+
+            <div class="earheart-bar-stage">
+              <div class="earheart-bar">
+                <p class="bar-transcript" id="bar-transcript">
+                  <span class="raw">Starting simulated take…</span>
+                </p>
+
+                <div class="bar-controls">
+                  <div class="bar-status">
+                    <span class="status-dot" id="bar-dot" aria-hidden="true"></span>
+                    <span id="bar-status-text">Ready</span>
+                  </div>
+
+                  <canvas class="wave-canvas" id="wave-canvas" role="img" width="320" height="30" aria-label="Live voice waveform"></canvas>
+
+                  <span class="bar-timer tabular" id="bar-timer">0:00</span>
+                </div>
+              </div>
+
+              <div class="bts-callout">
+                <p class="bts-note" id="bts-note">
+                  Global hotkey captures locally while NVIDIA Parakeet streams words on CPU.
+                </p>
+                <div class="bts-actions">
+                  <div class="bts-btn-group">
+                    <button type="button" class="bts-btn" id="bts-prev-btn" disabled>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                      </svg>
+                      <span>Back</span>
+                    </button>
+                    <button type="button" class="bts-btn bts-btn--step" id="bts-next-btn">
+                      <span id="bts-next-label">Next</span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                      </svg>
+                    </button>
+                  </div>
+                  <button type="button" class="bts-btn bts-btn--quiet" id="bts-play-full-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                    </svg>
+                    <span>Play full</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: LOCAL AIR-GAP PIPELINE -->
+      <section id="pipeline" class="band">
+        <div class="pipeline-header">
+          <div>
+            <h2 class="section-title">Nothing leaves your machine.</h2>
+            <p class="section-lead">
+              Out of the box, speech recognition and cleanup run in-process inside Earheart: no Python runtime, no sidecar daemon, and no cloud account.
+            </p>
+          </div>
+
+          <div class="segmented" role="group" aria-label="Engine mode">
+            <button type="button" class="segmented-btn" data-pipeline="local" aria-pressed="true">In-process</button>
+            <button type="button" class="segmented-btn" data-pipeline="custom" aria-pressed="false">Custom endpoint</button>
+          </div>
+        </div>
+
+        <div class="pipeline-plate">
+          <div class="pipeline-stages">
+            <article class="stage-col">
+              <div class="stage-meta">
+                <span class="stage-tag stage-tag--local" id="tag-capture">ON-DEVICE</span>
+              </div>
+              <h3 class="stage-title">Global hotkey</h3>
+              <div class="stage-engine" id="eng-capture">Ctrl/Cmd+Shift+Space</div>
+              <p class="stage-desc" id="desc-capture">
+                Starts and stops without moving focus. Bind a system shortcut, mouse button, or foot pedal to <code>earheart --toggle</code>.
+              </p>
+            </article>
+
+            <article class="stage-col">
+              <div class="stage-meta">
+                <span class="stage-tag stage-tag--local" id="tag-stt">IN-PROCESS</span>
+              </div>
+              <h3 class="stage-title" id="title-stt">NVIDIA Parakeet</h3>
+              <div class="stage-engine" id="eng-stt">Parakeet TDT 0.6B v3 · sherpa-onnx</div>
+              <p class="stage-desc" id="desc-stt">
+                25 languages, faster than realtime on CPU. Streams live words as you speak. Switch to int8 Parakeet or Fluid Speech Pro anytime.
+              </p>
+            </article>
+
+            <article class="stage-col">
+              <div class="stage-meta">
+                <span class="stage-tag stage-tag--local" id="tag-clean">IN-PROCESS</span>
+              </div>
+              <h3 class="stage-title" id="title-clean">Granite 4.0 Micro</h3>
+              <div class="stage-engine" id="eng-clean">node-llama-cpp · local GGUF</div>
+              <p class="stage-desc" id="desc-clean">
+                Removes <em>ums</em>, false starts, and backtracking without rewriting instructions. Gemma 3 and Qwen3 are built-in alternatives.
+              </p>
+            </article>
+
+            <article class="stage-col">
+              <div class="stage-meta">
+                <span class="stage-tag stage-tag--local" id="tag-deliver">FOCUS-SAFE</span>
+              </div>
+              <h3 class="stage-title">Paste &amp; restore</h3>
+              <div class="stage-engine" id="eng-deliver">Auto-paste + clipboard restore</div>
+              <p class="stage-desc" id="desc-deliver">
+                Lands in terminals, editors, or web composers with clipboard-race protection. Never auto-submits.
+              </p>
+            </article>
+          </div>
+
+          <div class="pipeline-telemetry">
+            <div class="telemetry-group">
+              <span class="telemetry-pair">
+                <span class="telemetry-k">Network hops:</span>
+                <span class="telemetry-v is-good tabular" id="tel-hops">0</span>
+              </span>
+              <span class="telemetry-pair">
+                <span class="telemetry-k">Audio uploaded:</span>
+                <span class="telemetry-v is-good tabular" id="tel-bytes">0 bytes</span>
+              </span>
+              <span class="telemetry-pair">
+                <span class="telemetry-k">Runtime deps:</span>
+                <span class="telemetry-v" id="tel-deps">None (bundled)</span>
+              </span>
+            </div>
+            <span class="telemetry-k" id="tel-note">First-run wizard downloads Parakeet (~2.5 GB) and Granite (~2.1 GB) once.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: INTERACTIVE CLEANUP & TECHNICAL SPEECH LAB -->
+      <section id="cleanup" class="band">
+        <h2 class="section-title">Tuned for technical speech.</h2>
+        <p class="section-lead">
+          Switch cleanup styles or toggle deterministic <strong>Always replace</strong> rules to see how Earheart handles repo names, CLI flags, and spoken restarts.
+        </p>
+
+        <div class="lab-grid">
+          <div class="lab-panel">
+            <div class="lab-panel-head">
+              <span class="lab-panel-title">Cleanup style</span>
+              <div class="segmented" role="group" aria-label="Cleanup style">
+                <button type="button" class="segmented-btn" data-style="verbatim" aria-pressed="false">Verbatim</button>
+                <button type="button" class="segmented-btn" data-style="clean" aria-pressed="true">Clean</button>
+                <button type="button" class="segmented-btn" data-style="polished" aria-pressed="false">Polished</button>
+              </div>
+            </div>
+
+            <div class="lab-body">
+              <div class="transcript-box">
+                <div class="transcript-label">
+                  <span>Spoken raw audio</span>
+                  <span class="tabular">14.2s take</span>
+                </div>
+                <p class="transcript-raw">
+                  “um in air heart check the uh the cooper netties deployment manifest, wait no, the helm values file, and switch pee en pee em to frozen lockfile before the use effect hook runs.”
+                </p>
+              </div>
+
+              <div class="transcript-box">
+                <div class="transcript-label">
+                  <span id="lab-output-label">Delivered prompt · Clean (default)</span>
+                  <span id="lab-output-badge" class="tabular">Granite 4.0 + rules</span>
+                </div>
+                <p class="transcript-clean" id="lab-output-text"></p>
+              </div>
+
+              <p class="style-note" id="lab-style-note"></p>
+            </div>
+          </div>
+
+          <div class="lab-panel">
+            <div class="lab-panel-head">
+              <span class="lab-panel-title">Always replace</span>
+              <span class="kbd">Settings → Cleanup</span>
+            </div>
+
+            <div class="lab-body">
+              <div class="alias-list" aria-label="Interactive Always Replace rules">
+                <label class="alias-row">
+                  <span class="alias-rule">air heart → <strong>Earheart</strong></span>
+                  <input type="checkbox" class="alias-toggle" data-alias="earheart" checked>
+                </label>
+                <label class="alias-row">
+                  <span class="alias-rule">cooper netties → <strong>Kubernetes</strong></span>
+                  <input type="checkbox" class="alias-toggle" data-alias="k8s" checked>
+                </label>
+                <label class="alias-row">
+                  <span class="alias-rule">pee en pee em → <strong>pnpm</strong></span>
+                  <input type="checkbox" class="alias-toggle" data-alias="pnpm" checked>
+                </label>
+                <label class="alias-row">
+                  <span class="alias-rule">use effect → <strong>useEffect</strong></span>
+                  <input type="checkbox" class="alias-toggle" data-alias="useeffect" checked>
+                </label>
+              </div>
+
+              <div class="dict-notes">
+                <div><strong>Learn from a folder:</strong> Scan a local repo to suggest up to 40 domain terms for your dictionary, or enable starter packs and spoken snippets.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: REAL SURFACES & 48-SECOND DEMO -->
+      <section id="surfaces" class="band">
+        <h2 class="section-title">Quiet on screen. Ready in the tray.</h2>
+        <p class="section-lead">
+          The overlay sits low at the bottom edge, never steals focus, and follows your OS appearance. Watch the 48-second demo or inspect the app surfaces.
+        </p>
+
+        <div class="surface-tabs" role="tablist" aria-label="Earheart app surfaces">
+          <button type="button" class="surface-tab" role="tab" id="tab-surface-demo" aria-controls="surface-panel" aria-selected="true" tabindex="0" data-surface="demo">48s Demo video</button>
+          <button type="button" class="surface-tab" role="tab" id="tab-surface-overlay" aria-controls="surface-panel" aria-selected="false" tabindex="-1" data-surface="overlay">Live overlay</button>
+          <button type="button" class="surface-tab" role="tab" id="tab-surface-palette" aria-controls="surface-panel" aria-selected="false" tabindex="-1" data-surface="palette">Command palette</button>
+          <button type="button" class="surface-tab" role="tab" id="tab-surface-settings" aria-controls="surface-panel" aria-selected="false" tabindex="-1" data-surface="settings">Settings</button>
+        </div>
+
+        <div class="surface-stage" id="surface-panel" role="tabpanel" aria-labelledby="tab-surface-demo">
+          <div class="surface-media-frame" id="surface-media-frame">
+            <video controls preload="metadata" poster="assets/demo-poster.jpg" playsinline>
+              <source src="assets/earheart-demo.mp4" type="video/mp4">
+              Your browser does not support embedded video. <a href="assets/earheart-demo.mp4">Download the demo MP4</a>.
+            </video>
+          </div>
+          <div class="surface-caption-bar">
+            <div>
+              <div class="surface-caption-title" id="surface-caption-title">Hotkey → speak → clean up → paste in 48 seconds</div>
+              <p class="surface-caption-text" id="surface-caption-text">
+                Live dictation, before-and-after cleanup stripping fillers and false starts, and pasting straight into an active prompt.
+              </p>
+            </div>
+            <a class="icon-btn" href="https://github.com/earheart-hq/earheart/blob/main/docs/agents.md" target="_blank" rel="noopener">
+              <span>Agent setup recipes</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7"></path>
+                <path d="M7 7h10v10"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: TECHNICAL SPECIFICATION LEDGER -->
+      <section id="craft" class="band">
+        <h2 class="section-title">Engineered for five-hour sessions.</h2>
+        <p class="section-lead">
+          Every edge case that breaks dictation mid-thought is handled locally and silently.
+        </p>
+
+        <div class="ledger">
+          <div class="ledger-row">
+            <h3 class="ledger-name">Never loses a recording</h3>
+            <p class="ledger-detail">Searchable local History stores recent transcripts. Failed takes stay in memory for 10 minutes for one-click retry (<code>earheart --retry</code>), and clipboard-race checks never overwrite something you copied.</p>
+            <span class="ledger-tag">10 min retry buffer</span>
+          </div>
+
+          <div class="ledger-row">
+            <h3 class="ledger-name">Pause, ducking &amp; mic fallback</h3>
+            <p class="ledger-detail">Freeze waveform and timer mid-take with <code>earheart --pause</code>, optionally lower music to 20% while recording, and fall back smoothly to the system mic if your headset disconnects.</p>
+            <span class="ledger-tag">macOS · Win · Linux</span>
+          </div>
+
+          <div class="ledger-row">
+            <h3 class="ledger-name">Command palette &amp; correction</h3>
+            <p class="ledger-detail">Search Settings, copy or fix your last dictation, and save misheard terms straight to Always Replace without lifting your hands off the keyboard.</p>
+            <span class="ledger-tag">Ctrl/Cmd+Shift+K</span>
+          </div>
+
+          <div class="ledger-row">
+            <h3 class="ledger-name">Opt-in voice commands &amp; agents</h3>
+            <p class="ledger-detail">Normal dictation never treats your words as commands. Opt in separately to transform text over a selection, apply per-app formatting, or dispatch saved transcripts to Codex and Claude Code.</p>
+            <span class="ledger-tag">Separate opt-in</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: DOWNLOAD & INSTALL -->
+      <section id="download" class="band band--tight">
+        <h2 class="section-title">Install once. Dictate anywhere.</h2>
+        <p class="section-lead">
+          Prebuilt installers for macOS, Windows, and Linux. Self-updates from GitHub Releases with checksum verification.
+        </p>
+
+        <div class="download-shell">
+          <div class="os-tabs" role="tablist" aria-label="Operating system installers">
+            <button type="button" class="os-tab" role="tab" id="tab-os-macos" aria-controls="panel-os-macos" aria-selected="true" tabindex="0" data-os="macos">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+              <span>macOS (Apple Silicon)</span>
+            </button>
+            <button type="button" class="os-tab" role="tab" id="tab-os-windows" aria-controls="panel-os-windows" aria-selected="false" tabindex="-1" data-os="windows">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="8" height="8"></rect>
+                <rect x="13" y="3" width="8" height="8"></rect>
+                <rect x="3" y="13" width="8" height="8"></rect>
+                <rect x="13" y="13" width="8" height="8"></rect>
+              </svg>
+              <span>Windows</span>
+            </button>
+            <button type="button" class="os-tab" role="tab" id="tab-os-linux" aria-controls="panel-os-linux" aria-selected="false" tabindex="-1" data-os="linux">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="4 17 10 11 4 5"></polyline>
+                <line x1="12" y1="19" x2="20" y2="19"></line>
+              </svg>
+              <span>Linux</span>
+            </button>
+          </div>
+
+          <div class="os-panel" id="panel-os-macos" role="tabpanel" aria-labelledby="tab-os-macos" data-os-panel="macos">
+            <div>
+              <div class="download-links">
+                <a class="btn-primary" href="https://github.com/earheart-hq/earheart/releases/download/v0.57.3/Earheart-0.57.3-arm64.dmg">
+                  <span>Download .dmg (v0.57.3)</span>
+                </a>
+                <a class="btn-secondary" href="https://github.com/earheart-hq/earheart/releases/latest" target="_blank" rel="noopener">All releases</a>
+              </div>
+              <p class="os-note">
+                Signed with Earheart's Apple Developer ID and notarized by Apple for Apple Silicon (M1–M4), so it opens on first launch with no Gatekeeper workaround. Grant Microphone, Accessibility, and Automation when prompted so auto-paste works into terminals and editors.
+              </p>
+            </div>
+
+            <div class="code-block">
+              <div class="code-head">
+                <span>Build from source (Node 22.12+)</span>
+                <button type="button" class="copy-btn" data-copy="git clone https://github.com/earheart-hq/earheart && cd earheart && npm ci && npm run dist">Copy</button>
+              </div>
+              <pre class="code-pre">git clone https://github.com/earheart-hq/earheart &amp;&amp; cd earheart &amp;&amp; npm ci &amp;&amp; npm run dist</pre>
+            </div>
+          </div>
+
+          <div class="os-panel" id="panel-os-windows" role="tabpanel" aria-labelledby="tab-os-windows" data-os-panel="windows" hidden>
+            <div>
+              <div class="download-links">
+                <a class="btn-primary" href="https://github.com/earheart-hq/earheart/releases/download/v0.57.3/Earheart-Setup-0.57.3.exe">
+                  <span>Download Installer (v0.57.3)</span>
+                </a>
+                <a class="btn-secondary" href="https://github.com/earheart-hq/earheart/releases/download/v0.57.3/Earheart-0.57.3.exe">
+                  <span>Portable .exe</span>
+                </a>
+              </div>
+              <p class="os-note">
+                Supports silent in-place self-updates with SHA-256 checksum verification. Portable builds run without installation. Works on Windows x64 and Windows on ARM under built-in emulation. If Windows SmartScreen warns on a fresh release, verify the hash against GitHub Releases and choose <em>More info → Run anyway</em>.
+              </p>
+            </div>
+
+            <div class="code-block">
+              <div class="code-head">
+                <span>Verify SHA-256 checksum (PowerShell)</span>
+                <button type="button" class="copy-btn" data-copy="Get-FileHash .\Earheart-Setup-0.57.3.exe -Algorithm SHA256">Copy</button>
+              </div>
+              <pre class="code-pre">Get-FileHash .\Earheart-Setup-0.57.3.exe -Algorithm SHA256</pre>
+            </div>
+          </div>
+
+          <div class="os-panel" id="panel-os-linux" role="tabpanel" aria-labelledby="tab-os-linux" data-os-panel="linux" hidden>
+            <div>
+              <div class="download-links">
+                <a class="btn-primary" href="https://github.com/earheart-hq/earheart/releases/download/v0.57.3/Earheart-0.57.3.AppImage">
+                  <span>Download AppImage (v0.57.3)</span>
+                </a>
+                <a class="btn-secondary" href="https://github.com/earheart-hq/earheart/releases/download/v0.57.3/earheart_0.57.3_amd64.deb">
+                  <span>Debian / Ubuntu .deb</span>
+                </a>
+              </div>
+              <p class="os-note">
+                First-class X11 and Wayland support. AppImage replaces itself in place on update. On Wayland (GNOME/KDE), bind a desktop shortcut to <code>earheart --toggle</code>; auto-paste uses <code>xdotool</code>, <code>wtype</code>, or <code>ydotool</code> with automatic clipboard fallback.
+              </p>
+            </div>
+
+            <div class="code-block">
+              <div class="code-head">
+                <span>Run AppImage</span>
+                <button type="button" class="copy-btn" data-copy="chmod +x Earheart-0.57.3.AppImage && ./Earheart-0.57.3.AppImage">Copy</button>
+              </div>
+              <pre class="code-pre">chmod +x Earheart-0.57.3.AppImage &amp;&amp; ./Earheart-0.57.3.AppImage</pre>
+            </div>
+          </div>
+
+          <div class="install-trust-bar">
+            <span><strong>First-run local models:</strong> Parakeet (~2.5 GB) + Granite 4.0 Micro (~2.1 GB) download once (~4.6 GB total) inside the setup wizard.</span>
+            <a href="https://github.com/earheart-hq/earheart/releases/tag/v0.57.3" target="_blank" rel="noopener">Release notes &amp; checksums</a>
+          </div>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <div class="footer-left">
+          <img class="brand-icon" src="assets/icon.png" alt="Earheart" width="24" height="24">
+          <span>Earheart · Open-source under Apache-2.0</span>
+        </div>
+        <div class="footer-links">
+          <a href="https://github.com/earheart-hq/earheart" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/earheart-hq/earheart/releases/latest" target="_blank" rel="noopener">Releases</a>
+          <a href="https://github.com/earheart-hq/earheart/blob/main/docs/agents.md" target="_blank" rel="noopener">Agent Recipes</a>
+          <a href="https://github.com/earheart-hq/earheart/issues" target="_blank" rel="noopener">Issues</a>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script type="module" src="app.js"></script>
 </body>
 </html>
