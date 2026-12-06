@@ -1,50 +1,497 @@
 {
-  "name": "Earheart Web",
-  "direction": "Acoustic Instrument & Signal Rail",
-  "seedReference": "seed:f6efe2bbf84e66e3",
-  "tokens": {
-    "colors": {
-      "dark": {
-        "ink": "#090b0c",
-        "surface": "#121618",
-        "surfaceRaised": "#161b1d",
-        "surfaceActive": "#1f2629",
-        "field": "#0e1214",
-        "fg": "#f9fbfb",
-        "fgStatus": "#d4dbdc",
-        "fgDim": "#9ca8ab",
-        "primary": "#077a70",
-        "primaryHover": "#05635b",
-        "primaryText": "#f0fdfa",
-        "focus": "#65b9b2",
-        "coral": "#fb4d5c",
-        "delivered": "#34d399",
-        "private": "#16bbbc",
-        "external": "#ea9941"
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T10:07:39Z",
+  "title": "Design System: Earheart",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(18.7% 0.000 90)",
+        "tonalRamp": [
+          "oklch(15% 0.000 90)",
+          "oklch(27% 0.000 90)",
+          "oklch(38% 0.000 90)",
+          "oklch(50% 0.000 90)",
+          "oklch(62% 0.000 90)",
+          "oklch(74% 0.000 90)",
+          "oklch(85% 0.000 90)",
+          "oklch(95% 0.000 90)"
+        ]
       },
-      "light": {
-        "ink": "#f7f9f9",
-        "surface": "#ffffff",
-        "surfaceRaised": "#f1f4f4",
-        "surfaceActive": "#e6ebeb",
-        "field": "#f9fbfb",
-        "fg": "#090b0c",
-        "fgStatus": "#2e3a3d",
-        "fgDim": "#526368",
-        "primary": "#00786f",
-        "primaryHover": "#00625b",
-        "primaryText": "#f0fdfa",
-        "focus": "#00786f",
-        "coral": "#d42a3c",
-        "delivered": "#047857",
-        "private": "#006869",
-        "external": "#994500"
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "oklch(95.5% 0.007 89)",
+        "tonalRamp": [
+          "oklch(15% 0.002 89)",
+          "oklch(27% 0.004 89)",
+          "oklch(38% 0.007 89)",
+          "oklch(50% 0.007 89)",
+          "oklch(62% 0.007 89)",
+          "oklch(74% 0.007 89)",
+          "oklch(85% 0.004 89)",
+          "oklch(95% 0.002 89)"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Thread Red",
+        "canonical": "oklch(60.9% 0.209 19)",
+        "tonalRamp": [
+          "oklch(15% 0.073 19)",
+          "oklch(27% 0.125 19)",
+          "oklch(38% 0.209 19)",
+          "oklch(50% 0.209 19)",
+          "oklch(62% 0.209 19)",
+          "oklch(74% 0.209 19)",
+          "oklch(85% 0.125 19)",
+          "oklch(95% 0.073 19)"
+        ]
+      },
+      "accent-on-ink": {
+        "role": "primary",
+        "displayName": "Thread Red on Ink",
+        "canonical": "oklch(68.7% 0.170 14)",
+        "tonalRamp": [
+          "oklch(15% 0.059 14)",
+          "oklch(27% 0.102 14)",
+          "oklch(38% 0.170 14)",
+          "oklch(50% 0.170 14)",
+          "oklch(62% 0.170 14)",
+          "oklch(74% 0.170 14)",
+          "oklch(85% 0.102 14)",
+          "oklch(95% 0.059 14)"
+        ]
+      },
+      "rec": {
+        "role": "secondary",
+        "displayName": "Record Red",
+        "canonical": "oklch(57.3% 0.192 18)",
+        "tonalRamp": [
+          "oklch(15% 0.067 18)",
+          "oklch(27% 0.115 18)",
+          "oklch(38% 0.192 18)",
+          "oklch(50% 0.192 18)",
+          "oklch(62% 0.192 18)",
+          "oklch(74% 0.192 18)",
+          "oklch(85% 0.115 18)",
+          "oklch(95% 0.067 18)"
+        ]
+      },
+      "rec-deep": {
+        "role": "secondary",
+        "displayName": "Record Red Deep",
+        "canonical": "oklch(53.0% 0.207 22)",
+        "tonalRamp": [
+          "oklch(15% 0.072 22)",
+          "oklch(27% 0.124 22)",
+          "oklch(38% 0.207 22)",
+          "oklch(50% 0.207 22)",
+          "oklch(62% 0.207 22)",
+          "oklch(74% 0.207 22)",
+          "oklch(85% 0.124 22)",
+          "oklch(95% 0.072 22)"
+        ]
+      },
+      "ok": {
+        "role": "tertiary",
+        "displayName": "Delivered Green",
+        "canonical": "oklch(52.4% 0.102 164)",
+        "tonalRamp": [
+          "oklch(15% 0.036 164)",
+          "oklch(27% 0.061 164)",
+          "oklch(38% 0.102 164)",
+          "oklch(50% 0.102 164)",
+          "oklch(62% 0.102 164)",
+          "oklch(74% 0.102 164)",
+          "oklch(85% 0.061 164)",
+          "oklch(95% 0.036 164)"
+        ]
+      },
+      "mint": {
+        "role": "tertiary",
+        "displayName": "Corrected Mint",
+        "canonical": "oklch(78.2% 0.116 160)",
+        "tonalRamp": [
+          "oklch(15% 0.041 160)",
+          "oklch(27% 0.070 160)",
+          "oklch(38% 0.116 160)",
+          "oklch(50% 0.116 160)",
+          "oklch(62% 0.116 160)",
+          "oklch(74% 0.116 160)",
+          "oklch(85% 0.070 160)",
+          "oklch(95% 0.041 160)"
+        ]
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "Card Ink",
+        "canonical": "oklch(20.1% 0.004 286)",
+        "tonalRamp": [
+          "oklch(15% 0.001 286)",
+          "oklch(27% 0.002 286)",
+          "oklch(38% 0.004 286)",
+          "oklch(50% 0.004 286)",
+          "oklch(62% 0.004 286)",
+          "oklch(74% 0.004 286)",
+          "oklch(85% 0.002 286)",
+          "oklch(95% 0.001 286)"
+        ]
+      },
+      "card-line": {
+        "role": "neutral",
+        "displayName": "Card Line",
+        "canonical": "oklch(27.0% 0.007 286)",
+        "tonalRamp": [
+          "oklch(15% 0.002 286)",
+          "oklch(27% 0.004 286)",
+          "oklch(38% 0.007 286)",
+          "oklch(50% 0.007 286)",
+          "oklch(62% 0.007 286)",
+          "oklch(74% 0.007 286)",
+          "oklch(85% 0.004 286)",
+          "oklch(95% 0.002 286)"
+        ]
+      },
+      "line-ink": {
+        "role": "neutral",
+        "displayName": "Ink Rule",
+        "canonical": "oklch(46.1% 0.008 89)",
+        "tonalRamp": [
+          "oklch(15% 0.003 89)",
+          "oklch(27% 0.005 89)",
+          "oklch(38% 0.008 89)",
+          "oklch(50% 0.008 89)",
+          "oklch(62% 0.008 89)",
+          "oklch(74% 0.008 89)",
+          "oklch(85% 0.005 89)",
+          "oklch(95% 0.003 89)"
+        ]
+      },
+      "line-paper": {
+        "role": "neutral",
+        "displayName": "Paper Rule",
+        "canonical": "oklch(77.4% 0.015 89)",
+        "tonalRamp": [
+          "oklch(15% 0.005 89)",
+          "oklch(27% 0.009 89)",
+          "oklch(38% 0.015 89)",
+          "oklch(50% 0.015 89)",
+          "oklch(62% 0.015 89)",
+          "oklch(74% 0.015 89)",
+          "oklch(85% 0.009 89)",
+          "oklch(95% 0.005 89)"
+        ]
+      },
+      "on-ink-1": {
+        "role": "neutral",
+        "displayName": "On Ink 1",
+        "canonical": "oklch(83.0% 0.007 89)",
+        "tonalRamp": [
+          "oklch(15% 0.002 89)",
+          "oklch(27% 0.004 89)",
+          "oklch(38% 0.007 89)",
+          "oklch(50% 0.007 89)",
+          "oklch(62% 0.007 89)",
+          "oklch(74% 0.007 89)",
+          "oklch(85% 0.004 89)",
+          "oklch(95% 0.002 89)"
+        ]
+      },
+      "on-ink-2": {
+        "role": "neutral",
+        "displayName": "On Ink 2",
+        "canonical": "oklch(72.5% 0.007 89)",
+        "tonalRamp": [
+          "oklch(15% 0.002 89)",
+          "oklch(27% 0.004 89)",
+          "oklch(38% 0.007 89)",
+          "oklch(50% 0.007 89)",
+          "oklch(62% 0.007 89)",
+          "oklch(74% 0.007 89)",
+          "oklch(85% 0.004 89)",
+          "oklch(95% 0.002 89)"
+        ]
+      },
+      "on-ink-3": {
+        "role": "neutral",
+        "displayName": "On Ink 3",
+        "canonical": "oklch(62.1% 0.014 87)",
+        "tonalRamp": [
+          "oklch(15% 0.005 87)",
+          "oklch(27% 0.008 87)",
+          "oklch(38% 0.014 87)",
+          "oklch(50% 0.014 87)",
+          "oklch(62% 0.014 87)",
+          "oklch(74% 0.014 87)",
+          "oklch(85% 0.008 87)",
+          "oklch(95% 0.005 87)"
+        ]
+      },
+      "on-paper-2": {
+        "role": "neutral",
+        "displayName": "On Paper 2",
+        "canonical": "oklch(43.9% 0.010 85)",
+        "tonalRamp": [
+          "oklch(15% 0.003 85)",
+          "oklch(27% 0.006 85)",
+          "oklch(38% 0.010 85)",
+          "oklch(50% 0.010 85)",
+          "oklch(62% 0.010 85)",
+          "oklch(74% 0.010 85)",
+          "oklch(85% 0.006 85)",
+          "oklch(95% 0.003 85)"
+        ]
       }
     },
-    "typography": {
-      "display": "Bricolage Grotesque",
-      "body": "Hanken Grotesk",
-      "mono": "JetBrains Mono"
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headline only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings; neighbours at 6vw/92px and 7.2vw/112px."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Row titles, FAQ questions, contact links, card titles."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Hero paragraph; the same weight sets large pills and the cleanup demo output."
+      },
+      "ui": {
+        "displayName": "UI",
+        "purpose": "Page default; carries demo content such as the transcript and recorder text."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All explanatory copy, measure capped at 360 to 620px."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase mono for navigation, small pills, tags, chips, badges, dates and kickers."
+      }
+    },
+    "shadows": [
+      {
+        "name": "floating-recorder",
+        "value": "0 22px 50px rgba(19, 19, 19, .18)",
+        "purpose": "The recorder bar only; nothing else casts a shadow."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Page ease for pill lift, link transforms and the FAQ plus rotation."
+      },
+      {
+        "name": "pill-lift",
+        "value": "transform .25s cubic-bezier(.16, 1, .3, 1), translateY(-2px)",
+        "purpose": "Hover lift on every pill."
+      },
+      {
+        "name": "thread-scrub",
+        "value": "drawn length follows the point 72% down the viewport; eased 12% per frame, capped at 90px per frame",
+        "purpose": "Scroll-linked reveal of the thread from 900px up; shown in full when motion is off."
+      },
+      {
+        "name": "demo-cycle",
+        "value": "4200ms listening, 2000ms transcribing, 4200ms pasted",
+        "purpose": "Three-step recorder demo; rests on the pasted state when motion is off."
+      },
+      {
+        "name": "marquee",
+        "value": "40s linear infinite",
+        "purpose": "Works-with strip; becomes a static scrollable list when motion is off."
+      },
+      {
+        "name": "word-stream",
+        "value": "24s linear infinite drift, 2.6s ease-in-out bob of 9px",
+        "purpose": "Spoken words flowing into the recorder."
+      },
+      {
+        "name": "float",
+        "value": "5.5s ease-in-out infinite, 5px either side",
+        "purpose": "Recorder bar hover."
+      },
+      {
+        "name": "chip-pop",
+        "value": ".45s ease-out, .35s stagger",
+        "purpose": "Cleanup chips arriving on the pasted step."
+      },
+      {
+        "name": "motion-off",
+        "value": "prefers-reduced-motion: reduce, or data-motion=\"off\" on the page root",
+        "purpose": "Both stop every self-running animation."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow",
+        "value": "420px"
+      },
+      {
+        "name": "thread",
+        "value": "900px"
+      },
+      {
+        "name": "wide",
+        "value": "1180px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Paper Pill",
+      "kind": "button",
+      "refersTo": "pill-paper",
+      "description": "Primary action on ink: paper fill, ink text, lifts 2px on hover. Shown at the lg size; sm, md and dl share the shape at 44, 56 and 64px.",
+      "html": "<div class=\"ds-on-ink\"><a class=\"ds-pill ds-pill-paper\" href=\"#\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 4v12M6 11l6 6 6-6M5 21h14\"/></svg>Download</a></div>",
+      "css": ".ds-on-ink { background: var(--ink); padding: 28px; } .ds-pill { display: inline-flex; align-items: center; gap: 12px; min-height: 60px; padding: 0 34px; border-radius: 30px; border: 1px solid transparent; font-family: var(--display); font-weight: 500; font-size: 19px; text-decoration: none; white-space: nowrap; cursor: pointer; transition: transform .25s cubic-bezier(.16, 1, .3, 1), background-color .15s, border-color .15s; } .ds-pill:hover { transform: translateY(-2px); } .ds-pill:active { transform: translateY(0); } .ds-pill:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; } .ds-pill-paper { background: var(--paper); color: var(--ink); } .ds-pill-paper:hover { background: #fff; }"
+    },
+    {
+      "name": "Line Pill",
+      "kind": "button",
+      "refersTo": "pill-line",
+      "description": "Secondary action on ink: 1px outline, paper text.",
+      "html": "<div class=\"ds-on-ink\"><a class=\"ds-pill ds-pill-line\" href=\"#\">Try live</a></div>",
+      "css": ".ds-on-ink { background: var(--ink); padding: 28px; } .ds-pill { display: inline-flex; align-items: center; gap: 12px; min-height: 60px; padding: 0 34px; border-radius: 30px; border: 1px solid transparent; font-family: var(--display); font-weight: 500; font-size: 19px; text-decoration: none; white-space: nowrap; cursor: pointer; transition: transform .25s cubic-bezier(.16, 1, .3, 1), background-color .15s, border-color .15s; } .ds-pill:hover { transform: translateY(-2px); } .ds-pill:active { transform: translateY(0); } .ds-pill:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; } .ds-pill-line { border-color: #8A8780; color: var(--paper); } .ds-pill-line:hover { border-color: var(--paper); }"
+    },
+    {
+      "name": "Record Pill",
+      "kind": "button",
+      "refersTo": "pill-rec",
+      "description": "The single record-red action, used once to replay the demo.",
+      "html": "<div class=\"ds-on-paper\"><button type=\"button\" class=\"ds-pill-rec\"><span class=\"ds-pill-rec-dot\"></span>Try live</button></div>",
+      "css": ".ds-on-paper { background: var(--paper); padding: 28px; } .ds-pill-rec { display: inline-flex; align-items: center; gap: 12px; min-height: 68px; padding: 0 36px; border-radius: 34px; border: 1px solid transparent; background: var(--rec-deep); color: var(--paper); font-family: var(--display); font-weight: 800; text-transform: uppercase; letter-spacing: -0.075em; font-size: 24px; line-height: .82; cursor: pointer; transition: transform .25s cubic-bezier(.16, 1, .3, 1), background-color .15s; } .ds-pill-rec:hover { transform: translateY(-2px); background: #B50E29; } .ds-pill-rec:active { transform: translateY(0); } .ds-pill-rec:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; } .ds-pill-rec-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--paper); }"
+    },
+    {
+      "name": "Feature Card",
+      "kind": "card",
+      "refersTo": "feature-card",
+      "description": "Card Ink surface with a glyph zone where the thread draws the feature, then label, display title, mono description and a row of tags.",
+      "html": "<div class=\"ds-on-ink\"><article class=\"ds-card\"><div class=\"ds-card-glyph\"><svg width=\"262\" height=\"128\" viewBox=\"0 0 262 128\" fill=\"none\" aria-hidden=\"true\"><path d=\"M0 64H85M85 64a46 46 0 1 0 92 0a46 46 0 1 0 -92 0M85 64H177M131 18a20 46 0 1 0 0 92a20 46 0 1 0 0 -92M177 64H262\" stroke=\"#E5364E\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></div><span class=\"ds-card-label\">C / Languages</span><h3 class=\"ds-card-title\">25 languages</h3><p class=\"ds-card-body\">Speak in the language you think in. Earheart writes it down in that language.</p><div class=\"ds-tags\"><span class=\"ds-tag\">EN</span><span class=\"ds-tag ds-tag-off\">music 20%</span><span class=\"ds-tag ds-tag-ok\">your voice <svg width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12l5 5 9-10\"/></svg></span><span class=\"ds-tag ds-tag-fill\">+19</span></div></article></div>",
+      "css": ".ds-on-ink { background: var(--ink); padding: 28px; } .ds-card { max-width: 420px; display: flex; flex-direction: column; gap: 14px; background: var(--card); border: 1px solid var(--card-line); border-radius: 20px; padding: 0 24px 26px; color: var(--paper); } .ds-card-glyph { height: 128px; overflow: hidden; margin: 0 -24px; display: flex; justify-content: center; } .ds-card-label { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--on-ink-2); } .ds-card-title { margin: 0; font-family: var(--display); font-weight: 800; text-transform: uppercase; letter-spacing: -0.075em; font-size: 36px; line-height: .82; } .ds-card-body { margin: 0; max-width: 360px; font-family: var(--mono); font-size: 14px; line-height: 1.55; color: var(--on-ink-1); } .ds-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; } .ds-tag { display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px; border-radius: 15px; border: 1px solid var(--line-ink); } .ds-tag-off { border-color: #3A3A3E; color: var(--on-ink-3); } .ds-tag-ok { border-color: var(--mint); color: var(--mint); } .ds-tag-fill { background: var(--paper); border-color: var(--paper); color: var(--ink); }"
+    },
+    {
+      "name": "Recorder Bar",
+      "kind": "custom",
+      "refersTo": "recorder-bar",
+      "description": "The product's floating recorder, shown in its Pasted state under the cleanup chips. The only shadowed object in the system.",
+      "html": "<div class=\"ds-rec-stage\"><div class=\"ds-chips\"><span class=\"ds-chip\"><span class=\"ds-chip-ok\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12l5 5 9-10\"/></svg></span>Punctuation fixed</span><span class=\"ds-chip\"><span class=\"ds-chip-ok\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12l5 5 9-10\"/></svg></span>Split sentences</span></div><div class=\"ds-rec\"><span class=\"ds-rec-grip\"></span><div class=\"ds-rec-row\"><span class=\"ds-rec-state\"></span><strong class=\"ds-rec-label\">Pasted</strong><span class=\"ds-rec-text\">Could you draft a reply to Dana? Friday works for me.</span><span class=\"ds-rec-time\">0:03</span><span class=\"ds-rec-done\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12l5 5 9-10\"/></svg></span></div></div></div>",
+      "css": ".ds-rec-stage { background: var(--paper); padding: 28px 28px 56px; } .ds-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; padding-left: 12px; } .ds-chip { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px 8px 9px; border-radius: 20px; background: var(--ink); color: var(--paper); font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; } .ds-chip-ok { display: flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: var(--ok); color: #fff; } .ds-rec { display: flex; flex-direction: column; align-items: center; gap: 8px; max-width: 720px; background: #fff; color: var(--ink); border: 1px solid #D9D5CC; border-radius: 22px; padding: 8px 18px 16px; box-shadow: 0 22px 50px rgba(19, 19, 19, .18); font-family: var(--display); } .ds-rec-grip { width: 36px; height: 4px; border-radius: 2px; background: #C9C9C9; } .ds-rec-row { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 44px; } .ds-rec-state { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--ok); } .ds-rec-label { flex: none; font-size: 16px; font-weight: 500; } .ds-rec-text { flex: 1 1 0; min-width: 0; font-size: 15px; line-height: 1.25; } .ds-rec-time { flex: none; font-family: var(--mono); font-size: 15px; font-variant-numeric: tabular-nums; } .ds-rec-done { flex: none; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--ink); color: #fff; }"
+    },
+    {
+      "name": "Ink Panel",
+      "kind": "custom",
+      "refersTo": "ink-panel",
+      "description": "Square ink block standing for any text field, shown mid-edit: removed words struck through, fixes in mint.",
+      "html": "<div class=\"ds-on-paper\"><div class=\"ds-panel\"><span class=\"ds-panel-k\">Any text field, any app</span><p class=\"ds-panel-t\"><s>uuumm so</s> could you <s>like</s> draft a reply to <s>dana</s> <span class=\"ds-fix\">Dana?</span> <s>friday</s> <span class=\"ds-fix\">Friday</span> works for me<span class=\"ds-fix\">.</span></p></div></div>",
+      "css": ".ds-on-paper { background: var(--paper); padding: 28px; } .ds-panel { max-width: 720px; background: var(--ink); color: var(--paper); padding: 26px 28px 30px; display: flex; flex-direction: column; gap: 14px; } .ds-panel-k { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--on-ink-2); } .ds-panel-t { margin: 0; font-family: var(--display); font-size: 23px; line-height: 1.38; color: var(--on-ink-2); } .ds-panel-t s { color: var(--on-ink-3); } .ds-fix { color: var(--mint); }"
+    },
+    {
+      "name": "Tone Buttons",
+      "kind": "chip",
+      "refersTo": "tone-button",
+      "description": "Segmented choice on paper; the pressed button inverts to ink.",
+      "html": "<div class=\"ds-on-paper\"><div class=\"ds-tone\" role=\"group\" aria-label=\"Cleanup style\"><button type=\"button\" class=\"ds-tone-btn\" aria-pressed=\"false\">Verbatim</button><button type=\"button\" class=\"ds-tone-btn\" aria-pressed=\"true\">Clean</button><button type=\"button\" class=\"ds-tone-btn\" aria-pressed=\"false\">Polished</button></div></div>",
+      "css": ".ds-on-paper { background: var(--paper); padding: 28px; } .ds-tone { display: flex; flex-wrap: wrap; gap: 8px; } .ds-tone-btn { min-height: 44px; padding: 0 20px; border-radius: 22px; border: 1px solid var(--ink); background: transparent; color: var(--ink); font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; transition: background-color .2s, color .2s; } .ds-tone-btn:hover { background: rgba(19, 19, 19, .08); } .ds-tone-btn[aria-pressed=\"true\"] { background: var(--ink); color: var(--paper); } .ds-tone-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }"
+    },
+    {
+      "name": "FAQ Item",
+      "kind": "custom",
+      "description": "Native details with a display-type question, a drawn plus that rotates to a cross, and a mono answer.",
+      "html": "<div class=\"ds-on-ink\"><div class=\"ds-faq\"><details open><summary>Is it free?<span class=\"ds-x\" aria-hidden=\"true\"></span></summary><p>Yes. Earheart is free and open source under the Apache-2.0 licence. There is no account and no subscription.</p></details><details><summary>Does it need the internet?<span class=\"ds-x\" aria-hidden=\"true\"></span></summary><p>Only to set up.</p></details></div></div>",
+      "css": ".ds-on-ink { background: var(--ink); padding: 28px; } .ds-faq { display: flex; flex-direction: column; border-top: 1px solid var(--paper); color: var(--paper); } .ds-faq details { border-bottom: 1px solid var(--line-ink); padding: 18px 0; } .ds-faq summary { cursor: pointer; list-style: none; font-family: var(--display); font-weight: 800; text-transform: uppercase; letter-spacing: -0.075em; font-size: 28px; line-height: 1; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 16px; transition: color .15s; } .ds-faq summary::-webkit-details-marker { display: none; } .ds-faq summary:hover { color: var(--accent-on-ink); } .ds-faq summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; } .ds-faq p { margin: 10px 0 6px; max-width: 620px; font-family: var(--mono); font-size: 14px; line-height: 1.55; color: var(--on-ink-1); } .ds-x { flex: none; position: relative; width: 18px; height: 18px; transition: transform .3s cubic-bezier(.16, 1, .3, 1); } .ds-x::before, .ds-x::after { content: ''; position: absolute; left: 0; top: 7px; width: 18px; height: 4px; background: currentColor; } .ds-x::after { transform: rotate(90deg); } .ds-faq details[open] .ds-x { transform: rotate(45deg); }"
+    },
+    {
+      "name": "Version Rows",
+      "kind": "nav",
+      "refersTo": "badge",
+      "description": "Release links in the label voice, each sitting on a thread dot; the latest row is brighter and carries a paper badge.",
+      "html": "<div class=\"ds-on-ink\"><div class=\"ds-vers\"><a class=\"ds-ver\" href=\"#\"><span class=\"ds-ver-dot\"></span><strong>v0.63.0</strong><span class=\"ds-ver-date\">5 Dec 2026</span></a><a class=\"ds-ver ds-ver-latest\" href=\"#\"><span class=\"ds-ver-dot\"></span><strong>v0.62.1</strong><span class=\"ds-badge\">Latest</span><span class=\"ds-ver-date\">5 Dec 2026</span></a></div></div>",
+      "css": ".ds-on-ink { background: var(--ink); padding: 28px; } .ds-vers { display: flex; flex-direction: column; max-width: 460px; } .ds-ver { display: flex; align-items: center; gap: 16px; min-height: 56px; border-top: 1px solid var(--line-ink); color: var(--on-ink-1); text-decoration: none; font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; } .ds-ver:last-child { border-bottom: 1px solid var(--line-ink); } .ds-ver strong { font-weight: 400; text-transform: none; } .ds-ver:hover { color: var(--paper); } .ds-ver:hover strong { text-decoration: underline; text-underline-offset: 5px; } .ds-ver:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; } .ds-ver-latest { color: var(--paper); } .ds-ver-latest strong { font-weight: 500; } .ds-ver-dot { flex: none; width: 14px; height: 14px; border-radius: 50%; border: 3px solid var(--accent); background: var(--ink); } .ds-ver-latest .ds-ver-dot { background: var(--accent); } .ds-badge { padding: 4px 10px; border-radius: 12px; background: var(--paper); color: var(--ink); } .ds-ver-date { margin-left: auto; color: var(--on-ink-2); }"
+    },
+    {
+      "name": "The Thread",
+      "kind": "custom",
+      "description": "Static sample of the one red line: a start node, a wave that calms into a straight run, a rounded turn and the tip. On the page it is computed from layout anchors and revealed by scroll, from 900px up only.",
+      "html": "<div class=\"ds-on-paper\"><svg class=\"ds-thread\" width=\"420\" height=\"140\" viewBox=\"0 0 420 140\" fill=\"none\" aria-hidden=\"true\"><path class=\"ds-thread-shadow\" transform=\"translate(3 5)\" d=\"M20 40C40 0 60 80 80 40S110 10 130 40S155 60 175 40S195 30 210 40H372Q400 40 400 68V100\"/><path class=\"ds-thread-line\" d=\"M20 40C40 0 60 80 80 40S110 10 130 40S155 60 175 40S195 30 210 40H372Q400 40 400 68V100\"/><circle class=\"ds-thread-node\" cx=\"20\" cy=\"40\" r=\"6\"/><circle class=\"ds-thread-glow\" cx=\"400\" cy=\"100\" r=\"17\"/><circle class=\"ds-thread-tip\" cx=\"400\" cy=\"100\" r=\"7\"/></svg></div>",
+      "css": ".ds-on-paper { background: var(--paper); padding: 28px; } .ds-thread { max-width: 100%; overflow: visible; } .ds-thread-line, .ds-thread-shadow { stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; } .ds-thread-line { stroke: var(--accent); } .ds-thread-shadow { stroke: rgba(19, 19, 19, .2); } .ds-thread-node { fill: var(--accent); stroke: var(--accent); stroke-width: 3; } .ds-thread-tip { fill: var(--accent); } .ds-thread-glow { fill: var(--accent); opacity: .25; }"
     }
+  ],
+  "narrative": {
+    "northStar": "One Thread",
+    "overview": "**Creative North Star: \"One Thread\"**\n\nThe page is a stack of full-width bands, ink and paper, and one red line runs through all of them. The line is the product's argument made visible: speech goes in tangled and comes out straight. It knots itself over the word \"messy\" in the hero, settles into a wave, flattens under \"clean\", runs into the recorder demo, performs each feature as a small drawing, frames the cleanup demo, strings the model list like a cable, draws a computer, a question mark, the release dots, and stops in a heart. Nothing else on the page is decorative. Every illustration is that line.\n\nAround the line the system is deliberately blunt. Two surfaces, one very heavy uppercase grotesque set tight enough to read as a block, and a typewriter mono for everything explanatory. Surfaces are flat; the only object that floats is the recorder bar, because in the product it floats too. Colour is rationed by meaning: red is the thread and the act of recording, green is a good result, everything else is ink, paper and their greys. There is one theme. The page does not switch to a light or dark variant, because it is already both.\n\nThe thread is a desktop device. It is computed in JavaScript from anchors measured in the live layout and revealed by scroll, and it only exists from 900px up. Below that the page is built to stand without it: the drawn glyphs, the question mark and the heart are removed rather than faked, and the computer becomes two plain red frames.",
+    "keyCharacteristics": [
+      "Full-bleed ink and paper bands, mostly alternating, with no page container.",
+      "A single 3px red line, round-capped, drawn through the layout and scrubbed by scroll.",
+      "Archivo 800 uppercase at -0.075em tracking for every display line, .82 line-height on headlines.",
+      "IBM Plex Mono for labels and explanatory copy.",
+      "Flat surfaces, hairline rules, one floating object.",
+      "Section openers of a mono kicker plus a ghost outline numeral, taken from the user-approved comp.",
+      "All motion stops under reduced motion or the page's own pause control."
+    ],
+    "rules": [
+      {
+        "name": "The One Thread Rule",
+        "body": "Thread Red belongs to the line and to the few marks that stand in for it. It is never a surface fill for a section, a card or a button.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Reds Rule",
+        "body": "Recording has its own reds. The record pill and the recorder's dot and waveform use Record Red and Record Red Deep, not Thread Red, so \"this is recording\" and \"this is the thread\" never read as the same signal.",
+        "section": "colors"
+      },
+      {
+        "name": "The Red Text Rule",
+        "body": "Red text on ink uses Thread Red on Ink. Thread Red itself is for strokes, underlines and bars.",
+        "section": "colors"
+      },
+      {
+        "name": "The Green Means Done Rule",
+        "body": "Green and mint mark an outcome: delivered, corrected, kept. They are never used for emphasis or decoration.",
+        "section": "colors"
+      },
+      {
+        "name": "The Block Rule",
+        "body": "Display type is always Archivo 800, uppercase, at -0.075em tracking. Headlines stack at line-height .82; single-line titles sit between .95 and 1. Scale it; do not loosen the tracking, lighten it or set it in sentence case.",
+        "section": "typography"
+      },
+      {
+        "name": "The Annotation Rule",
+        "body": "Copy that explains is set in IBM Plex Mono at 14px. Archivo in sentence case is not a paragraph voice: it appears in the hero lead, in large pill labels, and in demo content such as the transcript, the app names and the dictionary words.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Floating Object Rule",
+        "body": "Only the recorder bar casts a shadow, because it is the one thing that floats in the product. Everything else sits on its band.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do build pages from full-width Ink and Paper bands, alternating them where the content allows.",
+      "Do set every display line in Archivo 800, uppercase, -0.075em tracking, with .82 line-height on stacked headlines.",
+      "Do set explanatory copy in IBM Plex Mono 14px/1.55 and labels in IBM Plex Mono 12px uppercase at .1em.",
+      "Do draw illustration with the thread: one 3px red line with round caps, computed from anchors in the layout.",
+      "Do make every surface complete without the thread, since it is absent below 900px.",
+      "Do use Thread Red on Ink for red text on ink surfaces.",
+      "Do keep Record Red for recording state, and green and mint for delivered or corrected results.",
+      "Do stop every self-running animation under `prefers-reduced-motion` and under `data-motion=\"off\"`.",
+      "Do keep interactive targets at 44px or taller."
+    ],
+    "donts": [
+      "Don't add a second accent hue. The palette is ink, paper, red and a green that means done.",
+      "Don't use Thread Red as a fill for a band, a card or a button.",
+      "Don't set display type in sentence case, at a lighter weight or with looser tracking.",
+      "Don't put a shadow on anything except the floating recorder bar.",
+      "Don't attempt the thread below 900px. The only stand-ins there are the red frames of the computer and the red underline on \"clean\".",
+      "Don't add a light or dark theme toggle. The page is single-theme.",
+      "Don't introduce a third typeface."
+    ]
   }
 }

@@ -1,6 +1,6 @@
 # earheart.app
 
-The presentation website for [Earheart](https://github.com/earheart-hq/earheart) — fully local voice dictation for coding agents — deployed with Cloudflare Pages.
+The presentation website for [Earheart](https://github.com/earheart-hq/earheart): talk to any AI tool or app, and it types the cleaned-up text where you need it. Deployed with Cloudflare Pages.
 
 ## Deployment
 
@@ -11,6 +11,14 @@ Cloudflare Pages serves `public/` directly as a static site (no build command, o
 ```bash
 python3 -m http.server 4173 --directory public
 ```
+
+## How the page works
+
+- `public/index.html`, `public/styles.css` and `public/app.js` are the whole site. There is no framework and no build step.
+- **The thread.** From 900px up, `app.js` draws one red line through the page. It measures the elements marked `data-a="…"` in the live layout and builds an SVG path through them, then reveals the path as you scroll. Every `data-a` anchor must stay in the markup: a missing one stops the thread from drawing. The path is rebuilt when the page resizes or changes height.
+- **Release data.** The three download buttons link to GitHub's `/releases/latest`, so they always lead to the latest release. On load, `app.js` asks the GitHub API for that release and swaps in its direct installer links, version number, release list and the repository's star count. If the request fails, the shipped links and values stand.
+- **Motion.** Motion is on by default for every visitor. Pressing "Pause motion" stops everything animated and draws the thread in full.
+- Fonts (Archivo, IBM Plex Mono) are self-hosted in `public/assets/fonts/` under the SIL Open Font License.
 
 ## Design tooling
 
