@@ -35,4 +35,4 @@ Press a global hotkey (`Ctrl/Cmd+Shift+Space`), speak your prompt, press again: 
 
 - Deployed as a static site on Cloudflare Pages (`public/` output directory, no build command).
 - Must work cleanly on desktop and mobile viewports, load fast, and respect `prefers-reduced-motion`.
-- Links to `https://github.com/earheart-hq/earheart` and `https://github.com/earheart-hq/earheart/releases/latest` (latest release `v0.57.3`).
+- Links to `https://github.com/earheart-hq/earheart` and `https://github.com/earheart-hq/earheart/releases/latest` (GitHub marks `v0.62.1` as latest at the time of the December 2026 redesign; the page refreshes version and download links from the Releases API).
