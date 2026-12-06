@@ -183,7 +183,7 @@ The thread is a desktop device. It is computed in JavaScript from anchors measur
 - Archivo 800 uppercase at -0.075em tracking for every display line, .82 line-height on headlines.
 - IBM Plex Mono for labels and explanatory copy.
 - Flat surfaces, hairline rules, one floating object.
-- Section openers of a mono kicker plus a ghost outline numeral, taken from the user-approved comp.
+- Section headlines paired with ghost outline numerals.
 - Motion is on by default for every visitor; the page's own pause control stops all of it.
 
 ## Colors
@@ -247,9 +247,9 @@ Both families are self-hosted in `public/assets/fonts/` as latin subsets; only A
 
 There is no page container. Every section is a full-width band with a horizontal padding of 48px (32px at 1180px and below, 20px below 900px) and a vertical padding of 104px (72px below 900px). Bands mostly alternate between ink and paper, but not strictly: the hero and the footer are ink, the first section and the marquee strip are both paper, FAQ runs into GitHub ink to ink, and download runs into the footer the same way. Two sections, GitHub and download, open with a 1px rule in a warm dark grey along their top edge; the marquee strip is bounded by 1px ink rules.
 
-Inside a band the default arrangement is a two-column split built with flex: a text column (basis 360 to 460px) holding kicker, headline and intro stacked at a 28px gap, and a demonstration column (basis 420 to 560px), with 48 to 80px between them. The split wraps freely below 900px and is locked to one row from 900px up, which is what gives the thread stable anchors. The features section is the exception: a three-column grid of cards with a 36px by 32px gap, collapsing to auto-fit columns of at least 300px below 900px.
+Inside a band the default arrangement is a two-column split built with flex: a text column (basis 360 to 460px) holding the headline and intro stacked at a 28px gap, and a demonstration column (basis 420 to 560px), with 48 to 80px between them. The split wraps freely below 900px and is locked to one row from 900px up, which is what gives the thread stable anchors. The features section is the exception: a three-column grid of cards with a 36px by 32px gap, collapsing to auto-fit columns of at least 300px below 900px.
 
-Each numbered section opens with a mono kicker ("01 / What it does") above its headline and a ghost numeral in the top right corner: Archivo 800 at clamp(96px, 15vw, 220px), transparent fill, 1.5px outline in the opposite surface colour at 10 to 14% opacity. Both come from the user-approved comp and are a deliberate part of this page's structure.
+Each numbered section opens with its headline and a ghost numeral in the top right corner set in Archivo 800 at clamp(96px, 15vw, 220px). The numeral has a transparent fill and a 1.5px outline in the opposite surface colour at 10 to 14% opacity.
 
 The header is a sticky ink bar (14px vertical padding) with the wordmark, two mono links and two small pills; below 900px the links and the secondary pill are dropped. Anchored sections carry a 72px scroll margin to clear it. The footer is ink: a blurb and two mono link columns, a base line, then the wordmark set at 21.5vw and cropped by the bottom edge.
 
