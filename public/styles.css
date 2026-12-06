@@ -86,7 +86,7 @@ button { font: inherit; color: inherit; }
 /* Header */
 .top { position: sticky; top: 0; z-index: 10; background: var(--ink); }
 .top-in { padding: 14px var(--pad); display: flex; flex-wrap: wrap; align-items: center; gap: 10px 36px; }
-.wordmark { display: flex; align-items: center; min-height: 44px; color: var(--paper); text-decoration: none; font-size: 26px; }
+.wordmark { display: flex; align-items: center; gap: 5px; min-height: 44px; color: var(--paper); text-decoration: none; font-size: 26px; }
 .top-nav { display: flex; align-items: center; gap: 36px; margin-left: auto; }
 .top-nav a { color: var(--paper); text-decoration: none; padding: 14px 0; }
 .gh-link { display: inline-flex; align-items: center; gap: 9px; }
@@ -310,7 +310,7 @@ kbd { font: inherit; padding: 1px 6px; border: 1px solid var(--line-ink); border
 .contact { border-top: 1px solid var(--ink); padding: 14px 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
 .tl { font-size: clamp(24px, 2.1vw, 30px); padding: 10px 0; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2.2px; text-underline-offset: 6px; }
 .heart-col { padding: 0 12px; }
-.heart { width: 560px; max-width: 100%; height: 530px; }
+.heart { width: 560px; max-width: 100%; height: 530px; background: url("assets/earheart.svg") center / contain no-repeat; }
 
 /* 06 FAQ */
 .sec.split--faq { padding-bottom: 96px; }

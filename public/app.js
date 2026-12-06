@@ -370,16 +370,11 @@ const thread = (() => {
 
       // 10. Contact: it ends in a heart
       const ct = q('s-contact'), heart = q('heart');
-      const s = heart.w / 34, hcx = heart.cx, hcy = heart.t + 13.5 * s;
+      const size = Math.min(heart.w, heart.h);
       const yK = ct.t + 56;
-      corner(gx, yK, CR); corner(hcx, yK, CR);
-      to(hcx, hcy - 5 * s);
-      for (let i = 1; i <= 140; i++) {
-        const t = i / 140 * 2 * PI;
-        to(hcx + 16 * Math.pow(Math.sin(t), 3) * s, hcy - (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * s);
-      }
-      to(hcx, hcy + 3 * s);
-      nodes.push({ x: hcx, y: hcy + 3 * s, r: 9, f: ACCENT });
+      corner(gx, yK, CR); corner(heart.cx, yK, CR);
+      // The notch is 30% down the square mark, centred within its container.
+      to(heart.cx, heart.cy - 0.2 * size);
 
       // Round the corners and write the path
       let d = '';
