@@ -3,8 +3,10 @@
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 const root = $('#top');
-const reducedQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-let motionOff = reducedQuery.matches;
+// Motion is on by default. The page's own "Pause motion" button is the way to stop it.
+let motionOff = false;
+// Replays the eased entrance on an element whose text just changed.
+const swap = (el) => { if (!el || motionOff) return; el.classList.remove('is-swap'); void el.offsetWidth; el.classList.add('is-swap'); };
 
 /* ---------- Decorative streams ---------- */
 
@@ -45,8 +47,9 @@ function showStep(n) {
   step = n % STEPS.length;
   if (!demo) return;
   demo.dataset.step = String(step);
-  $('#rec-label').textContent = STEPS[step].label;
-  $('#rec-time').textContent = STEPS[step].time;
+  const label = $('#rec-label'), time = $('#rec-time');
+  if (label.textContent !== STEPS[step].label) { label.textContent = STEPS[step].label; swap(label); }
+  time.textContent = STEPS[step].time;
 }
 
 function runDemo() {
@@ -70,7 +73,6 @@ function setMotion(off) {
   if (off) { clearTimeout(stepTimer); showStep(2); } else { showStep(0); runDemo(); }
 }
 motionBtn?.addEventListener('click', () => setMotion(!motionOff));
-reducedQuery.addEventListener?.('change', (e) => setMotion(e.matches));
 
 // "Try live" replays the take from the top; with motion paused it steps through by hand.
 $('#try-btn')?.addEventListener('click', () => {
@@ -91,6 +93,7 @@ const toneText = $('#tone-text');
 $$('.tone-btn').forEach((btn) => btn.addEventListener('click', () => {
   $$('.tone-btn').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
   toneText.textContent = TONES[Number(btn.dataset.tone)];
+  swap(toneText.parentElement);
 }));
 
 /* ---------- Releases: the page ships with real values, then refreshes them from GitHub ---------- */
@@ -128,7 +131,7 @@ async function refreshReleases() {
   if (shown.length !== rows.length) return;
 
   found.forEach(([os, hit]) => { const link = $(`[data-dl="${os}"]`); if (link) link.href = hit.url; });
-  $$('[data-version]').forEach((el) => { el.textContent = latest.tag_name; });
+  $$('[data-version]').forEach((el) => { el.textContent = `Version ${latest.tag_name}`; });
   rows.forEach((row, i) => {
     const rel = shown[i];
     row.href = `https://github.com/earheart-hq/earheart/releases/tag/${encodeURIComponent(rel.tag_name)}`;
@@ -138,6 +141,14 @@ async function refreshReleases() {
     row.toggleAttribute('data-latest', i === 0);
   });
   thread.build();
+}
+
+async function refreshStars() {
+  const repo = await cached('eh-repo', 'https://api.github.com/repos/earheart-hq/earheart');
+  const n = repo?.stargazers_count;
+  if (!Number.isFinite(n)) return;
+  const text = n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/, '') + 'k' : String(n);
+  $$('[data-stars]').forEach((el) => { el.textContent = text; });
 }
 
 /* ---------- The thread ----------
@@ -448,7 +459,8 @@ const thread = (() => {
       if (r.bottom <= vh + 8) len = total;
     }
     if (cur == null) cur = scrub ? 0 : len;
-    cur = scrub ? cur + Math.max(-90, Math.min(90, (len - cur) * 0.12)) : len;
+    // Ease toward the scroll target: the line trails the scroll and settles, never snaps.
+    cur = scrub ? cur + Math.max(-140, Math.min(140, (len - cur) * 0.075)) : len;
     if (Math.abs(cur - shown) < 0.4) return;
     shown = cur;
     const dash = total + ' ' + total, off = String(Math.max(0, total - cur));
@@ -479,3 +491,4 @@ const thread = (() => {
 
 thread.start();
 refreshReleases().catch(() => { /* offline or rate limited: the shipped values stand */ });
+refreshStars().catch(() => { /* the shipped count stands */ });

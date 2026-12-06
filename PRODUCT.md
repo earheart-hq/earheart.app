@@ -34,5 +34,5 @@ Press a global hotkey (`Ctrl/Cmd+Shift+Space`), speak your prompt, press again: 
 ## Operating Context
 
 - Deployed as a static site on Cloudflare Pages (`public/` output directory, no build command).
-- Must work cleanly on desktop and mobile viewports, load fast, and respect `prefers-reduced-motion`.
+- Must work cleanly on desktop and mobile viewports, and load fast. Motion is on by default for every visitor (owner decision, December 2026); the page's "Pause motion" button stops it.
 - Links to `https://github.com/earheart-hq/earheart` and `https://github.com/earheart-hq/earheart/releases/latest` (GitHub marks `v0.62.1` as latest at the time of the December 2026 redesign; the page refreshes version and download links from the Releases API).

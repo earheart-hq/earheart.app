@@ -184,7 +184,7 @@ The thread is a desktop device. It is computed in JavaScript from anchors measur
 - IBM Plex Mono for labels and explanatory copy.
 - Flat surfaces, hairline rules, one floating object.
 - Section openers of a mono kicker plus a ghost outline numeral, taken from the user-approved comp.
-- All motion stops under reduced motion or the page's own pause control.
+- Motion is on by default for every visitor; the page's own pause control stops all of it.
 
 ## Colors
 
@@ -335,7 +335,7 @@ Four things move on their own: the scroll-scrubbed thread, the three-step demo (
 - **Do** make every surface complete without the thread, since it is absent below 900px.
 - **Do** use Thread Red on Ink for red text on ink surfaces.
 - **Do** keep Record Red for recording state, and green and mint for delivered or corrected results.
-- **Do** stop every self-running animation under `prefers-reduced-motion` and under `data-motion="off"`.
+- **Do** stop every self-running animation under `data-motion="off"`. Motion is on by default, including for visitors with `prefers-reduced-motion` (owner decision, December 2026); the "Pause motion" button is the opt-out.
 - **Do** keep interactive targets at 44px or taller.
 
 ### Don't:
