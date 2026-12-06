@@ -119,15 +119,16 @@ async function refreshReleases() {
   const pick = { mac: /^Earheart-[\d.]+-arm64\.dmg$/, win: /^Earheart-Setup-[\d.]+\.exe$/, linux: /^Earheart-[\d.]+\.AppImage$/ };
   const found = Object.entries(pick).map(([os, re]) => [os, assets.find((a) => re.test(a.name) && a.url.startsWith('https://github.com/earheart-hq/earheart/'))]);
   if (found.some(([, hit]) => !hit)) return;
-  found.forEach(([os, hit]) => { const link = $(`[data-dl="${os}"]`); if (link) link.href = hit.url; });
-  $$('[data-version]').forEach((el) => { el.textContent = latest.tag_name; });
 
-  // The list starts at the release GitHub marks as latest, the one the buttons above serve.
+  // The list starts at the release GitHub marks as latest, the one the buttons serve.
   const rows = $$('#vers .ver');
   const all = (Array.isArray(list) ? list : []).filter((r) => !r.draft && !r.prerelease);
   const at = all.findIndex((r) => r.tag_name === latest.tag_name);
   const shown = at < 0 ? [] : all.slice(at, at + rows.length);
   if (shown.length !== rows.length) return;
+
+  found.forEach(([os, hit]) => { const link = $(`[data-dl="${os}"]`); if (link) link.href = hit.url; });
+  $$('[data-version]').forEach((el) => { el.textContent = latest.tag_name; });
   rows.forEach((row, i) => {
     const rel = shown[i];
     row.href = `https://github.com/earheart-hq/earheart/releases/tag/${encodeURIComponent(rel.tag_name)}`;
