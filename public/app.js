@@ -128,17 +128,24 @@ async function refreshReleases() {
   const all = (Array.isArray(list) ? list : [])
     .filter((r) => !r.draft && !r.prerelease && semver(r.tag_name).length === 3)
     .sort(bySemverDesc);
-  const latest = all[0];
-  if (!latest) return;
-
-  // Labels and links change together or not at all, so a version never sits over another version's file.
-  const assets = (latest.assets || []).map((a) => ({ name: a.name, url: a.browser_download_url }));
+  // Labels and links change together, so a version never sits over another version's file. A release
+  // whose installers are still uploading is skipped in favour of the newest complete one.
   const pick = { mac: /^Earheart-[\d.]+-arm64\.dmg$/, win: /^Earheart-Setup-[\d.]+\.exe$/, linux: /^Earheart-[\d.]+\.AppImage$/ };
-  const found = Object.entries(pick).map(([os, re]) => [os, assets.find((a) => re.test(a.name) && a.url.startsWith('https://github.com/earheart-hq/earheart/'))]);
-  if (found.some(([, hit]) => !hit)) return;
+  const installers = (rel) => {
+    const assets = (rel.assets || []).map((a) => ({ name: a.name, url: a.browser_download_url }));
+    const found = Object.entries(pick).map(([os, re]) => [os, assets.find((a) => re.test(a.name) && a.url.startsWith('https://github.com/earheart-hq/earheart/'))]);
+    return found.every(([, hit]) => hit) ? found : null;
+  };
+  const at = all.findIndex((r) => installers(r));
+  if (at < 0) return;
+  // An incomplete newest release should not stick for the whole session: fetch again on the next load.
+  if (at > 0) try { sessionStorage.removeItem('eh-list'); } catch { /* storage unavailable */ }
+  const latest = all[at];
+  const found = installers(latest);
 
+  // The list starts at the release the buttons serve, so its "Latest" badge matches them.
   const rows = $$('#vers .ver');
-  const shown = all.slice(0, rows.length);
+  const shown = all.slice(at, at + rows.length);
   if (shown.length !== rows.length) return;
 
   found.forEach(([os, hit]) => { const link = $(`[data-dl="${os}"]`); if (link) link.href = hit.url; });
