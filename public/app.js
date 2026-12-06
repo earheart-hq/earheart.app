@@ -113,9 +113,23 @@ async function cached(key, url) {
   return data;
 }
 
+// "v1.10.0" ranks above "v1.9.2": compare the three numbers in turn.
+const semver = (tag) => (/^v?(\d+)\.(\d+)\.(\d+)$/.exec(tag) || []).slice(1).map(Number);
+const bySemverDesc = (a, b) => {
+  const x = semver(a.tag_name), y = semver(b.tag_name);
+  for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return y[i] - x[i];
+  return 0;
+};
+
 async function refreshReleases() {
-  const [latest, list] = await Promise.all([cached('eh-latest', `${API}/latest`), cached('eh-list', `${API}?per_page=10`)]);
-  if (!latest?.tag_name) return;
+  // The highest version wins, not GitHub's "Latest" flag: that flag follows publish order, so a
+  // patch to an older line published after a newer release would otherwise take over the page.
+  const list = await cached('eh-list', `${API}?per_page=30`);
+  const all = (Array.isArray(list) ? list : [])
+    .filter((r) => !r.draft && !r.prerelease && semver(r.tag_name).length === 3)
+    .sort(bySemverDesc);
+  const latest = all[0];
+  if (!latest) return;
 
   // Labels and links change together or not at all, so a version never sits over another version's file.
   const assets = (latest.assets || []).map((a) => ({ name: a.name, url: a.browser_download_url }));
@@ -123,11 +137,8 @@ async function refreshReleases() {
   const found = Object.entries(pick).map(([os, re]) => [os, assets.find((a) => re.test(a.name) && a.url.startsWith('https://github.com/earheart-hq/earheart/'))]);
   if (found.some(([, hit]) => !hit)) return;
 
-  // The list starts at the release GitHub marks as latest, the one the buttons serve.
   const rows = $$('#vers .ver');
-  const all = (Array.isArray(list) ? list : []).filter((r) => !r.draft && !r.prerelease);
-  const at = all.findIndex((r) => r.tag_name === latest.tag_name);
-  const shown = at < 0 ? [] : all.slice(at, at + rows.length);
+  const shown = all.slice(0, rows.length);
   if (shown.length !== rows.length) return;
 
   found.forEach(([os, hit]) => { const link = $(`[data-dl="${os}"]`); if (link) link.href = hit.url; });
