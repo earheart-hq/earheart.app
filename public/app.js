@@ -113,21 +113,39 @@ async function cached(key, url) {
   return data;
 }
 
+// "v1.10.0" ranks above "v1.9.2": compare the three numbers in turn.
+const semver = (tag) => (/^v?(\d+)\.(\d+)\.(\d+)$/.exec(tag) || []).slice(1).map(Number);
+const bySemverDesc = (a, b) => {
+  const x = semver(a.tag_name), y = semver(b.tag_name);
+  for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return y[i] - x[i];
+  return 0;
+};
+
 async function refreshReleases() {
-  const [latest, list] = await Promise.all([cached('eh-latest', `${API}/latest`), cached('eh-list', `${API}?per_page=10`)]);
-  if (!latest?.tag_name) return;
-
-  // Labels and links change together or not at all, so a version never sits over another version's file.
-  const assets = (latest.assets || []).map((a) => ({ name: a.name, url: a.browser_download_url }));
+  // The highest version wins, not GitHub's "Latest" flag: that flag follows publish order, so a
+  // patch to an older line published after a newer release would otherwise take over the page.
+  const list = await cached('eh-list', `${API}?per_page=30`);
+  const all = (Array.isArray(list) ? list : [])
+    .filter((r) => !r.draft && !r.prerelease && semver(r.tag_name).length === 3)
+    .sort(bySemverDesc);
+  // Labels and links change together, so a version never sits over another version's file. A release
+  // whose installers are still uploading is skipped in favour of the newest complete one.
   const pick = { mac: /^Earheart-[\d.]+-arm64\.dmg$/, win: /^Earheart-Setup-[\d.]+\.exe$/, linux: /^Earheart-[\d.]+\.AppImage$/ };
-  const found = Object.entries(pick).map(([os, re]) => [os, assets.find((a) => re.test(a.name) && a.url.startsWith('https://github.com/earheart-hq/earheart/'))]);
-  if (found.some(([, hit]) => !hit)) return;
+  const installers = (rel) => {
+    const assets = (rel.assets || []).map((a) => ({ name: a.name, url: a.browser_download_url }));
+    const found = Object.entries(pick).map(([os, re]) => [os, assets.find((a) => re.test(a.name) && a.url.startsWith('https://github.com/earheart-hq/earheart/'))]);
+    return found.every(([, hit]) => hit) ? found : null;
+  };
+  const at = all.findIndex((r) => installers(r));
+  if (at < 0) return;
+  // An incomplete newest release should not stick for the whole session: fetch again on the next load.
+  if (at > 0) try { sessionStorage.removeItem('eh-list'); } catch { /* storage unavailable */ }
+  const latest = all[at];
+  const found = installers(latest);
 
-  // The list starts at the release GitHub marks as latest, the one the buttons serve.
+  // The list starts at the release the buttons serve, so its "Latest" badge matches them.
   const rows = $$('#vers .ver');
-  const all = (Array.isArray(list) ? list : []).filter((r) => !r.draft && !r.prerelease);
-  const at = all.findIndex((r) => r.tag_name === latest.tag_name);
-  const shown = at < 0 ? [] : all.slice(at, at + rows.length);
+  const shown = all.slice(at, at + rows.length);
   if (shown.length !== rows.length) return;
 
   found.forEach(([os, hit]) => { const link = $(`[data-dl="${os}"]`); if (link) link.href = hit.url; });
