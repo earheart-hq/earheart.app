@@ -460,7 +460,7 @@ const thread = (() => {
     }
     if (cur == null) cur = scrub ? 0 : len;
     // Ease toward the scroll target: the line trails the scroll and settles, never snaps.
-    cur = scrub ? cur + Math.max(-140, Math.min(140, (len - cur) * 0.075)) : len;
+    cur = scrub ? cur + Math.max(-140, Math.min(140, (len - cur) * 0.04)) : len;
     if (Math.abs(cur - shown) < 0.4) return;
     shown = cur;
     const dash = total + ' ' + total, off = String(Math.max(0, total - cur));
